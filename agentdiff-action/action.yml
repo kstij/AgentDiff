@@ -1,0 +1,33 @@
+name: 'agentdiff'
+description: 'Score your AI agent context files on every PR. Comments results directly on the pull request.'
+author: 'agentdiff'
+
+inputs:
+  github-token:
+    description: 'GitHub token for posting PR comments'
+    required: true
+    default: ${{ github.token }}
+  anthropic-api-key:
+    description: 'Anthropic API key for optimization suggestions. Optional — skipped if not provided.'
+    required: false
+  file:
+    description: 'Path to context file. Auto-detects if not specified.'
+    required: false
+  fail-below:
+    description: 'Fail the action if overall score is below this value (0-100). Default 0 = never fail.'
+    required: false
+    default: '0'
+  post-optimized:
+    description: 'Whether to include the optimized version in the PR comment.'
+    required: false
+    default: 'false'
+
+outputs:
+  score:
+    description: 'Overall agentdiff score (0-100)'
+  agent:
+    description: 'Detected agent type (e.g. Claude Code, Cursor)'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'

@@ -1,0 +1,19 @@
+{
+    "name": "agentdiff-action",
+    "version": "0.1.0",
+    "description": "GitHub Action: score AI agent context files on every PR",
+    "main": "dist/index.js",
+    "scripts": {
+        "build": "tsc && ncc build src/index.ts -o dist",
+        "prepare": "npm run build"
+    },
+    "dependencies": {
+        "@actions/core": "^1.10.0",
+        "@actions/github": "^6.0.0",
+        "agentdiff": "latest"
+    },
+    "devDependencies": {
+        "@vercel/ncc": "^0.38.0",
+        "typescript": "^5.0.0"
+    }
+}
