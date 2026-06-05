@@ -1,6 +1,6 @@
-name: 'agentdiff'
+name: 'rulox-action'
 description: 'Score your AI agent context files on every PR. Comments results directly on the pull request.'
-author: 'agentdiff'
+author: 'rulox'
 
 inputs:
   github-token:
@@ -24,7 +24,7 @@ inputs:
 
 outputs:
   score:
-    description: 'Overall agentdiff score (0-100)'
+    description: 'Overall rulox score (0-100)'
   agent:
     description: 'Detected agent type (e.g. Claude Code, Cursor)'
 

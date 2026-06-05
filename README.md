@@ -1,39 +1,35 @@
-# agentdiff
+# rulox
 
 One source of truth for all your AI coding agents.
 
-Most teams use multiple AI coding tools - Claude Code, Cursor, Copilot, Windsurf. Each has its own context file format. `agentdiff` audits your context file and can sync an optimized version to every agent in one command.
-
-It flags contradictions, stale references, vague rules, and format mismatches, then generates a tighter version that is easier for coding agents to follow. Bloated instructions cost real time and reduce task success; an ETH Zurich study cited by the project notes that oversized AGENTS.md-style guidance can raise cost by 20%+.
+Most teams use multiple AI coding tools — Claude Code, Cursor, Copilot, Windsurf. Each has its own context file format. `rulox` audits your context file, flags contradictions/staleness/vagueness, and can generate an optimized version for each agent.
 
 ## Install
 
 ```bash
-npx agentdiff
+npx rulox
 ```
 
 ## Usage
 
 ```bash
-npx agentdiff
-npx agentdiff --file ./CLAUDE.md
-npx agentdiff --no-optimize
-npx agentdiff --write
-npx agentdiff --json
-npx agentdiff --sync
+npx rulox
+npx rulox --file ./CLAUDE.md
+npx rulox --no-optimize
+npx rulox --write
+npx rulox --json
+npx rulox --sync
 ```
 
 ### Sync to all agents at once
 
 ```bash
-npx agentdiff --sync
+npx rulox --sync
 ```
 
-Reads your existing context file, generates an optimized version for each AI coding agent, and writes all files to the correct paths.
+Files written when syncing:
 
-Files written:
-
-```text
+```
 CLAUDE.md
 .cursorrules
 .windsurfrules
@@ -45,47 +41,31 @@ CONVENTIONS.md
 
 ## Scoring
 
-| Dimension | What it checks |
-| --- | --- |
-| Length | Line count and file size pressure |
-| Contradictions | Conflicting instructions such as always/never, use/don't use, prefer/avoid |
-| Staleness | Hardcoded paths, version pins, dependency versions, and temporal references |
-| Specificity | Rewards concrete commands and examples, penalizes vague advice |
-| Redundancy | Removes rules that are already default LLM behavior |
-| Format Compliance | Checks agent-specific formatting limits and markdown quirks |
+- Length — line count and file size pressure
+- Contradictions — conflicting instructions (always/never, use/don't use)
+- Staleness — hardcoded paths, version pins, temporal references
+- Specificity — concrete commands and examples
+- Redundancy — rules the LLM already knows by default
+- Format Compliance — agent-specific formatting limits
 
 ## Anti-patterns
 
-agentdiff names what it finds. Because named things get fixed.
+rulox names what it finds. Named anti-patterns help prioritize fixes:
 
-| | Name | What it means |
-|---|---|---|
-| 👻 | Ghost Path | Hardcoded file paths that are probably stale |
-| 🔮 | Obvious Oracle | Rules the LLM already knows by default |
-| ⚡ | Contradiction Trap | Two rules that directly conflict |
-| 📚 | Readme Dump | Entire README pasted as context |
-| 🗄️ | Rule Hoarder | Every mistake became a rule, none removed |
-| 📸 | Stale Snapshot | Pinned versions, sprint refs, old dates |
-| 🧱 | Wall of Text | 200+ lines - agent ignores the middle |
-| 🔧 | Format Mismatch | Markdown in a file that does not support it |
-
-## Supported Agents
-
-| Agent | File | Token limit | Markdown |
-|---|---|---|---|
-| Claude Code | CLAUDE.md | 2,000 | ✅ |
-| Cursor | .cursorrules | 2,000 | ❌ |
-| Windsurf | .windsurfrules | 6,000 | ✅ |
-| GitHub Copilot | .github/copilot-instructions.md | 8,000 | ✅ |
-| Devin / OpenHands | AGENTS.md | 2,000 | ✅ |
-| Aider | CONVENTIONS.md | 1,500 | ✅ |
-| Cline | .clinerules | 4,000 | ❌ |
+- 👻 Ghost Path — hardcoded file paths that are probably stale
+- 🔮 Obvious Oracle — rules the LLM already knows by default
+- ⚡ Contradiction Trap — directly conflicting rules
+- 📚 Readme Dump — README pasted as context
+- 🗄️ Rule Hoarder — many rules, few removals
+- 📸 Stale Snapshot — pinned versions or old dates
+- 🧱 Wall of Text — extremely long files
+- 🔧 Format Mismatch — markdown in plain formats
 
 ## Example output
 
 ```text
 ─────────────────────────────────────────
-  agentdiff  v0.1.0
+  rulox  v0.1.0
 ─────────────────────────────────────────
 
   Analyzing: CLAUDE.md (84 lines)
@@ -119,5 +99,5 @@ agentdiff names what it finds. Because named things get fixed.
 
 ## Badges
 
-[![npm version](https://img.shields.io/npm/v/agentdiff.svg)](https://www.npmjs.com/package/agentdiff)
-[![license](https://img.shields.io/npm/l/agentdiff.svg)](LICENSE)
+[![npm version](https://img.shields.io/npm/v/rulox.svg)](https://www.npmjs.com/package/rulox)
+[![license](https://img.shields.io/npm/l/rulox.svg)](LICENSE)

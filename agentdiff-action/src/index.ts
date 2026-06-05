@@ -2,7 +2,7 @@ import * as core from '@actions/core';
 import * as github from '@actions/github';
 import { execSync } from 'node:child_process';
 
-const MARKER = '<!-- agentdiff-action -->';
+const MARKER = '<!-- rulox-action -->';
 const KNOWN_CONTEXT_FILES = new Set([
     'CLAUDE.md',
     'AGENTS.md',
@@ -47,7 +47,7 @@ function parseJsonOutput(raw: string): AgentdiffJson {
     const firstBrace = raw.indexOf('{');
     const lastBrace = raw.lastIndexOf('}');
     if (firstBrace === -1 || lastBrace === -1 || firstBrace >= lastBrace) {
-        throw new Error('agentdiff did not return valid JSON output');
+        throw new Error('rulox did not return valid JSON output');
     }
 
     return JSON.parse(raw.slice(firstBrace, lastBrace + 1)) as AgentdiffJson;
@@ -128,7 +128,7 @@ function buildComment(result: AgentdiffJson, postOptimized: boolean): string {
         : '';
 
     return `${MARKER}
-## 🛡️ agentdiff — Context File Score
+## 🛡️ rulox — Context File Score
 
 **File:** \`${fileName}\` &nbsp;|&nbsp; **Agent:** ${result.agent} &nbsp;|&nbsp; **Lines:** ${result.lineCount}
 
@@ -164,8 +164,8 @@ ${issuesRows}
 
 ---
 
-*Run \`npx agentdiff --write\` locally to apply fixes. 
-[agentdiff](https://github.com/kstij/agentdiff)*${optimizedSection}`;
+*Run \`npx rulox --write\` locally to apply fixes. 
+[rulox](https://github.com/kstij/rulox)*${optimizedSection}`;
 }
 
 async function getChangedFiles(client: ReturnType<typeof github.getOctokit>, owner: string, repo: string, pullNumber: number): Promise<string[]> {
@@ -236,12 +236,12 @@ async function run(): Promise<void> {
     const changedContextFiles = changedFiles.filter(matchesKnownContextFile);
 
     if (!fileInput && changedContextFiles.length === 0) {
-        const skipComment = `${MARKER}\n## 🛡️ agentdiff — Context File Score\n\nNo known context files changed in this PR. Skipping analysis.`;
+        const skipComment = `${MARKER}\n## 🛡️ rulox — Context File Score\n\nNo known context files changed in this PR. Skipping analysis.`;
         await postOrUpdateComment(client, owner, repo, pullNumber, skipComment);
         return;
     }
 
-    const commandParts = ['npx', 'agentdiff', '--json'];
+    const commandParts = ['npx', 'rulox', '--json'];
     if (fileInput) {
         commandParts.push('--file', fileInput);
     }
@@ -265,7 +265,7 @@ async function run(): Promise<void> {
     core.setOutput('agent', result.agent);
 
     if (Number.isFinite(failBelow) && failBelow > 0 && result.overall < failBelow) {
-        core.setFailed(`agentdiff score ${result.overall} is below fail-below threshold ${failBelow}`);
+        core.setFailed(`rulox score ${result.overall} is below fail-below threshold ${failBelow}`);
     }
 }
 

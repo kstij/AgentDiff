@@ -125,7 +125,7 @@ function runInit(cwd: string): void {
     fs.mkdirSync(path.dirname(targetPath), { recursive: true });
     fs.writeFileSync(targetPath, `${content}\n`, 'utf-8');
     console.log(`Created ${target.path}`);
-    console.log('Run npx agentdiff to score it.');
+    console.log('Run npx rulox to score it.');
 }
 
 function formatScoreLine(label: string, score: number): string {
@@ -219,7 +219,7 @@ function formatIssueLine(issue: Issue): string {
 function printReport(result: AnalysisResult, optimizedPath?: string, diffPath?: string, optimizedLines?: number): void {
     const issues = collectIssues(result);
     console.log(chalk.gray('─────────────────────────────────────────'));
-    console.log(`  ${chalk.bold('agentdiff')}  ${chalk.gray('v0.1.0')}`);
+    console.log(`  ${chalk.bold('rulox')}  ${chalk.gray('v0.1.0')}`);
     console.log(chalk.gray('─────────────────────────────────────────'));
     console.log('');
     console.log(`  Analyzing: ${path.basename(result.file.path)} (${result.file.lineCount} lines)`);
@@ -343,7 +343,7 @@ function writeSyncOutputs(results: Map<string, string>): SyncResult[] {
 
 function printSyncSummary(synced: SyncResult[]): void {
     console.log(chalk.gray('─────────────────────────────────────────'));
-    console.log(`  ${chalk.bold('agentdiff --sync results')}`);
+    console.log(`  ${chalk.bold('rulox --sync results')}`);
     console.log(chalk.gray('─────────────────────────────────────────'));
 
     for (const item of synced) {
@@ -363,7 +363,7 @@ function printSyncSummary(synced: SyncResult[]): void {
 
 async function main(): Promise<void> {
     program
-        .name('agentdiff')
+        .name('rulox')
         .description('Audit and optimize your CLAUDE.md / AGENTS.md for AI coding agents')
         .option('-f, --file <path>', 'path to the context file')
         .option('--init', 'create a starter context file for the detected AI tool')

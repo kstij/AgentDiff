@@ -1,13 +1,13 @@
-# agentdiff-action
+# rulox-action
 
 Score your AI agent context files on every PR.
 
 ### Usage
 
-Add to `.github/workflows/agentdiff.yml`:
+Add to `.github/workflows/rulox.yml`:
 
 ```yaml
-name: agentdiff
+name: rulox
 on:
   pull_request:
     paths:
@@ -20,11 +20,11 @@ on:
       - '.clinerules'
 
 jobs:
-  agentdiff:
+  rulox:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: kstij/agentdiff-action@v1
+      - uses: kstij/rulox-action@v1
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -45,7 +45,7 @@ jobs:
 
 | Output | Description |
 |---|---|
-| `score` | Overall agentdiff score (0-100) |
+| `score` | Overall rulox score (0-100) |
 | `agent` | Detected agent type |
 
 ### Anti-pattern names reference
@@ -61,4 +61,4 @@ jobs:
 | 🧱 Wall of Text | 200+ lines with no structure |
 | 🔧 Format Mismatch | Markdown in a file that does not support it |
 
-[![agentdiff](https://img.shields.io/badge/agentdiff-scored-brightgreen)](https://github.com/kstij/agentdiff)
+[![rulox](https://img.shields.io/badge/rulox-scored-brightgreen)](https://github.com/kstij/rulox)

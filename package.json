@@ -1,9 +1,9 @@
 {
-    "name": "agentdiff",
+    "name": "rulox",
     "version": "0.1.0",
     "description": "Audit and optimize your CLAUDE.md / AGENTS.md for AI coding agents",
     "bin": {
-        "agentdiff": "./dist/index.js"
+        "rulox": "dist/index.js"
     },
     "type": "commonjs",
     "scripts": {

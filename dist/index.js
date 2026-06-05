@@ -104,7 +104,7 @@ function runInit(cwd) {
     node_fs_1.default.mkdirSync(node_path_1.default.dirname(targetPath), { recursive: true });
     node_fs_1.default.writeFileSync(targetPath, `${content}\n`, 'utf-8');
     console.log(`Created ${target.path}`);
-    console.log('Run npx agentdiff to score it.');
+    console.log('Run npx rulox to score it.');
 }
 function formatScoreLine(label, score) {
     const status = score >= 80 ? chalk_1.default.green('✓') : score >= 60 ? chalk_1.default.yellow('⚠') : chalk_1.default.red('✗');
@@ -182,7 +182,7 @@ function formatIssueLine(issue) {
 function printReport(result, optimizedPath, diffPath, optimizedLines) {
     const issues = collectIssues(result);
     console.log(chalk_1.default.gray('─────────────────────────────────────────'));
-    console.log(`  ${chalk_1.default.bold('agentdiff')}  ${chalk_1.default.gray('v0.1.0')}`);
+    console.log(`  ${chalk_1.default.bold('rulox')}  ${chalk_1.default.gray('v0.1.0')}`);
     console.log(chalk_1.default.gray('─────────────────────────────────────────'));
     console.log('');
     console.log(`  Analyzing: ${node_path_1.default.basename(result.file.path)} (${result.file.lineCount} lines)`);
@@ -290,7 +290,7 @@ function writeSyncOutputs(results) {
 }
 function printSyncSummary(synced) {
     console.log(chalk_1.default.gray('─────────────────────────────────────────'));
-    console.log(`  ${chalk_1.default.bold('agentdiff --sync results')}`);
+    console.log(`  ${chalk_1.default.bold('rulox --sync results')}`);
     console.log(chalk_1.default.gray('─────────────────────────────────────────'));
     for (const item of synced) {
         const status = item.status === 'written' ? chalk_1.default.green('✓') : chalk_1.default.red('✗');
@@ -308,7 +308,7 @@ function printSyncSummary(synced) {
 }
 async function main() {
     program
-        .name('agentdiff')
+        .name('rulox')
         .description('Audit and optimize your CLAUDE.md / AGENTS.md for AI coding agents')
         .option('-f, --file <path>', 'path to the context file')
         .option('--init', 'create a starter context file for the detected AI tool')
